@@ -1,0 +1,15 @@
+Nama: [HELGATRUDIS BUNGA DJOGO]
+NIM: [220403010041]
+
+Kontribusi Project Cloud Computing:
+
+1. Membuat repository GitHub.
+2. Membuat struktur project Docker.
+3. Konfigurasi WordPress Container.
+4. Konfigurasi MariaDB Container.
+5. Implementasi Docker Volume untuk persistent storage.
+6. Implementasi Docker Network (frontend-net dan backend-net).
+7. Implementasi Redis Container sebagai caching layer.
+8. Implementasi MinIO sebagai object storage.
+9. Pengujian deployment WordPress.
+10. Dokumentasi project dan pembuatan video demo.

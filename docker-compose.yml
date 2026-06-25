@@ -3,7 +3,6 @@ services:
   db:
     image: mariadb:11
     container_name: wordpress-db
-
     restart: always
 
     env_file:
@@ -23,13 +22,12 @@ services:
 
   wordpress:
     image: wordpress:latest
-
     container_name: wordpress-app
-
     restart: always
 
     depends_on:
       - db
+      - redis
 
     env_file:
       - .env
@@ -50,9 +48,40 @@ services:
       - frontend-net
       - backend-net
 
+  redis:
+    image: redis:latest
+    container_name: redis-server
+    restart: always
+
+    networks:
+      - backend-net
+
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+
+    command: server /data --console-address ":9001"
+
+    restart: always
+
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: admin12345
+
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+    volumes:
+      - minio_data:/data
+
+    networks:
+      - backend-net
+
 volumes:
   db_data:
   wp_data:
+  minio_data:
 
 networks:
   frontend-net:
